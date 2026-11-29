@@ -36,6 +36,9 @@ const chainIdList = [
 ];
 
 const POLYGON_CHAIN_ID = 137;
+const POL_REQUEST_FORM_URL = "https://airtable.com/appq0R9tJ2BkvKhRt/pagqiVaYGOba7X8o1/form";
+const POL_REQUEST_EMBED_URL = "https://airtable.com/embed/appq0R9tJ2BkvKhRt/pagqiVaYGOba7X8o1/form";
+
 const POLYGON_CHAIN_PARAMS = {
   chainId: "0x89",
   chainName: "Polygon Mainnet",
@@ -796,7 +799,7 @@ const handleSubmit = async (account, nft, chainName, size, otherSize, handleClos
       if (error.code === 4001) {
         setError("トランザクションがキャンセルされました");
       } else if (error.message && error.message.includes("insufficient funds")) {
-        setError("ガス代が不足しています。ウォレットに十分なMATICがあることを確認してください");
+        setError("ガス代が不足しています。POLをお持ちでない場合は、このページの『POLの送付を申請する』から申請できます。");
       } else {
         setError("NFTの転送中にエラーが発生しました。しばらく待ってから再度お試しください。");
       }
@@ -956,9 +959,9 @@ const handleSubmit = async (account, nft, chainName, size, otherSize, handleClos
     if (error.code === 4001) {
       setError("トランザクションがキャンセルされました");
     } else if (error.code === -32603) {
-      setError("NFTの転送に失敗しました。ガス代が不足している可能性があります");
+      setError("NFTの転送に失敗しました。ガス代が不足している場合は、このページの『POLの送付を申請する』から申請できます。");
     } else if (error.message && error.message.includes("insufficient funds")) {
-      setError("ガス代が不足しています。ウォレットに十分なMATICがあることを確認してください");
+      setError("ガス代が不足しています。POLをお持ちでない場合は、このページの『POLの送付を申請する』から申請できます。");
     } else if (error.message && (error.message.includes("missing revert data") || error.message.includes("Transaction reverted"))) {
       setError("NFTの転送に失敗しました。このNFTを所有していないか、既に引き換え済みの可能性があります。ページを再読み込みしてご確認ください。");
     } else if (error.message && error.message.includes("TRANSACTION ERROR")) {
@@ -1137,6 +1140,28 @@ function AppContent() {
               </Container>
             </Navbar>
           <Container className="my-1 p-1">
+            <section className="border rounded p-3 mb-3 text-start" aria-labelledby="pol-request-heading">
+              <h2 id="pol-request-heading" className="h5">引き換えに必要なPOLが足りない方へ</h2>
+              <p className="mb-2">
+                Polygonのネットワーク手数料にはPOLが必要です。Discord名と引き換えに使うウォレットアドレスで申請できます。運営が内容を確認し、約0.1 POLを送付します。
+              </p>
+              <details>
+                <summary className="text-primary fw-semibold">POLの送付を申請する</summary>
+                <p className="mt-2 mb-2">
+                  <a href={POL_REQUEST_FORM_URL} target="_blank" rel="noopener noreferrer">
+                    Airtableで申請フォームを開く（別タブ）
+                  </a>
+                </p>
+                <iframe
+                  className="w-100 border rounded d-block"
+                  src={POL_REQUEST_EMBED_URL}
+                  title="引き換え用POL送付申請フォーム"
+                  loading="lazy"
+                  height="650"
+                />
+              </details>
+            </section>
+
             <Navbar expand="lg">
               <Container className="mx-0 px-0">
                 <Nav>
